@@ -5,76 +5,52 @@ on:
     branches: [main]
     paths-ignore:
     - '**.md'
+    - 'docs/**'
     - 'notebooks/**'
     - 'cli/**'
 
 permissions:
+  id-token: write
   contents: read
 
 jobs:
   deploy:
     name: build and deploy
     runs-on: ubuntu-latest
-    
+
     env:
-      AWS_REGION: us-east-2
-      ECR_REGISTRY: 597289950428.dkr.ecr.us-east-2.amazonaws.com
-      ECR_REPOSITORY: pii-redaction-api
-      ECS_CLUSTER: pii-cluster
-      ECS_SERVICE: pii-redaction-service
-      TASK_DEFINITION_FAMILY: pii-redaction-api
-      CONTAINER_NAME: pii-redaction-api
-    
+      REGION: us-west1
+      SERVICE: pii-redaction-api
+      IMAGE: us-west1-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/pii-redaction/api:${{ github.sha }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
+      - name: Authenticate to Google Cloud via OIDC
+        uses: google-github-actions/auth@v3
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ env.AWS_REGION }}
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
 
-      - name: Log in to Amazon ECR
-        id: login-ecr
-        uses: aws-actions/amazon-ecr-login@v2
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v3
 
       - name: Build and push docker image
-        id: build-image
-        env:
-          IMAGE_TAG: ${{ github.sha }}
         run: |
-          IMAGE_URI=${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:$IMAGE_TAG
-          docker build -t $IMAGE_URI .
-          docker push $IMAGE_URI
-          echo "image=$IMAGE_URI" >> $GITHUB_OUTPUT
-      
-      - name: Download current task definition
-        run: |
-          aws ecs describe-task-definition \
-            --task-definition ${{ env.TASK_DEFINITION_FAMILY }} \
-            --query taskDefinition \
-            > task-definition.json
-      
-      - name: Render new task definition with updated image
-        id: render-task-def
-        uses: aws-actions/amazon-ecs-render-task-definition@v1
-        with:
-          task-definition: task-definition.json
-          container-name: ${{ env.CONTAINER_NAME }}
-          image: ${{ steps.build-image.outputs.image }}
- 
-      - name: Deploy to ECS
-        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
-        with:
-          task-definition: ${{ steps.render-task-def.outputs.task-definition }}
-          cluster: ${{ env.ECS_CLUSTER }}
-          service: ${{ env.ECS_SERVICE }}
-          wait-for-service-stability: true
+          gcloud auth configure-docker us-west1-docker.pkg.dev --quiet
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
 
-  dns:
-    name: update dns
-    needs: deploy
-    uses: ./.github/workflows/dns-sync.yml
-    secrets: inherit
+      # min 0 = no charge while idle; max 1 = ceiling on the bill
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy "$SERVICE" \
+            --project "${{ vars.GCP_PROJECT_ID }}" \
+            --region "$REGION" \
+            --image "$IMAGE" \
+            --service-account "api-runtime@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com" \
+            --cpu 1 --memory 1Gi --cpu-boost --cpu-throttling \
+            --min-instances 0 --max-instances 1 \
+            --set-secrets API_KEY=pii-api-key:latest \
+            --allow-unauthenticated

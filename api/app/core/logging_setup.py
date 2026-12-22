@@ -2,8 +2,7 @@
 Logging setup for the PII Redaction API.
  
 Key design choices:
-  - JSON output to stdout (ECS Fargate ships container stdout to CloudWatch
-    for free — no file handlers needed, and file logging inside a container
+  - JSON output to stdout (Cloud Run ships container stdout to Cloud Logging — no file handlers needed, and file logging inside a container
     just disappears when the task recycles).
   - Privacy First: Never log raw input text, detected entity values, or raw 
     IP addresses. IPs are hashed (SHA-256) for anonymous users. Only metadata
@@ -13,7 +12,7 @@ Key design choices:
     into a single structured JSON log line when the request completes.
   - uvicorn's own loggers ("uvicorn", "uvicorn.error", "uvicorn.access")
     are pointed at the same JSON handler instead of their default colored
-    text formatter, so every line in CloudWatch has the same shape.
+    text formatter, so every line in Cloud Logging has the same shape.
 """
 import json
 import logging

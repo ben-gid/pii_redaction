@@ -1,4 +1,3 @@
-import os
 import secrets
 from pathlib import Path
 import sys
@@ -16,7 +15,9 @@ from pii_redaction.models import RedactionResponse  # noqa: E402
 
 def get_ip(request: Request) -> str:
     if forwarded := request.headers.get("X-Forwarded-For"):
-        return forwarded.split(",")[0].strip()
+        # Cloud Run appends the real client IP last; earlier entries are caller-supplied,
+        # so trusting the first one would let anyone dodge the rate limit.
+        return forwarded.split(",")[-1].strip()
     client = request.client
     return getattr(client, "host", "unknown") if client else "unknown"
 
@@ -34,29 +35,3 @@ async def run_redaction(text: str, threshold: float) -> RedactionResponse:
         return state.redactor.predict(text, threshold)
     except Exception:
         raise HTTPException(status_code=500, detail="Redaction failed during inference")
-    
-def fetch_and_write_cert() -> tuple[str, str]:
-    """
-    Reads the SSL certificate and key from environment variables injected
-    by ECS (via the task definition secrets block) and writes them to
-    temporary files for use by uvicorn.
-
-    Returns:
-        tuple[str, str]: A tuple containing the paths to the written
-                         certificate and key files respectively.
-
-    Raises:
-        KeyError: If SSL_CERT or SSL_KEY environment variables are not set.
-    """
-    cert = os.environ["SSL_CERT"]
-    key = os.environ["SSL_KEY"]
-
-    os.makedirs("/tmp/certs", exist_ok=True)
-    cert_file = "/tmp/certs/cert.pem"
-    key_file = "/tmp/certs/key.pem"
-    with open(cert_file, "w") as f:
-        f.write(cert)
-    with open(key_file, "w") as f:
-        f.write(key)
-
-    return cert_file, key_file

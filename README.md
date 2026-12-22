@@ -10,7 +10,7 @@
 
 A production-ready **API and CLI** that detects and redacts personally identifiable information (PII) from English text. Uses a fine-tuned DeBERTa-v3 NER model to identify 27 entity types, then replaces each span with a typed placeholder (e.g. `[EMAIL]`, `[TEL]`). Built to pre-process text before LLM pipelines and to assist with HIPAA/GDPR compliance.
 
-**Stack:** DeBERTa-v3 · HuggingFace Transformers · FastAPI · Docker · AWS ECS Fargate
+**Stack:** DeBERTa-v3 · HuggingFace Transformers · FastAPI · Docker · Google Cloud Run (previously [AWS ECS Fargate](docs/aws-ecs-fargate/README.md))
 
 **Models on HuggingFace Hub:**
 - [`bengid/pii-redaction-deberta-base`](https://huggingface.co/bengid/pii-redaction-deberta-base) — 86M params, macro F1 0.9557 (best accuracy)
@@ -37,9 +37,9 @@ A production-ready **API and CLI** that detects and redacts personally identifia
 ```mermaid
 graph LR
     Client[Client] --> |HTTP POST| API[FastAPI Server]
-    HF[HuggingFace Hub] -.-> |Model Weights at startup| API
+    HF[HuggingFace Hub] -.-> |Model Weights at image build| API
 
-    subgraph AWS ECS Fargate
+    subgraph Google Cloud Run
         subgraph Docker Container
             API --> |Inference| Model[DeBERTa-v3]
         end
@@ -283,6 +283,7 @@ options:
 
 - [x] **Phase 5 — Deployment**
   - Docker build
-  - ECR push & ECS Fargate deployment
+  - ECR push & ECS Fargate deployment, Jul–Dec 2026 ([details and deploy logs](docs/aws-ecs-fargate/README.md))
+  - Moved to Cloud Run, which scales to zero when idle
 
 </details>
