@@ -1,0 +1,615 @@
+build and deploy	UNKNOWN STEP	﻿2026-10-26T20:28:52.9612711Z Current runner version: '2.338.0'
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9639082Z ##[group]Runner Image Provisioner
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9639959Z Hosted Compute Agent
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9640688Z Version: 20261021.618
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9641364Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9642581Z Build Date: 2026-10-21T00:45:21Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9643345Z Worker ID: {0f0af7be-8fa2-4a6c-9e8e-018d5557678a}
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9644069Z Region: westus
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9644698Z Cloud: Azure
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9645289Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9646891Z ##[group]Operating System
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9648009Z Ubuntu
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9648564Z 26.04.1
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9649182Z LTS
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9649757Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9650426Z ##[group]Runner Image
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9651103Z Image: ubuntu-26.04
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9651695Z Version: 20261012.163.1
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9653084Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261012.163/images/ubuntu/Ubuntu2604-Readme.md
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9654774Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261012.163
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9655802Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9656994Z ##[group]GITHUB_TOKEN Permissions
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9659285Z Contents: read
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9660024Z Metadata: read
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9660658Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9663164Z Secret source: Actions
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9664226Z Cache mode: write
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:52.9665032Z Prepare workflow directory
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:53.0081765Z Prepare all required actions
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:53.0132324Z Getting action download info
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:53.3696348Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:53.4765059Z Download action repository 'aws-actions/configure-aws-credentials@v4' (SHA:7474bc4690e29a8392af63c5b98e7449536d5c3a)
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:53.7986147Z Download action repository 'aws-actions/amazon-ecr-login@v2' (SHA:03f1aad4c6c7ffd436567f42f9384779290529bd)
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.1003807Z Download action repository 'aws-actions/amazon-ecs-render-task-definition@v1' (SHA:8d79160660ad39c402a16e5fc7cd2a32e8f7d6b7)
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.4063005Z Download action repository 'aws-actions/amazon-ecs-deploy-task-definition@v2' (SHA:a00d4d57ac0de1a99b39fe469f3d898d38717c2b)
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.8896844Z Complete job name: build and deploy
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9948372Z ##[group]Run actions/checkout@v4
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9949967Z with:
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9950876Z   repository: ben-gid/pii_redaction
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9959436Z   token: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9960315Z   ssh-strict: true
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9961253Z   ssh-user: git
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9962161Z   persist-credentials: true
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9963129Z   clean: true
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9964019Z   sparse-checkout-cone-mode: true
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9965047Z   fetch-depth: 1
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9965907Z   fetch-tags: false
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9966790Z   show-progress: true
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9967874Z   lfs: false
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9968708Z   submodules: false
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9969601Z   set-safe-directory: true
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9970607Z   allow-unsafe-pr-checkout: false
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9971933Z env:
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9972748Z   AWS_REGION: us-west-2
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9973865Z   ECR_REGISTRY: 618642321086.dkr.ecr.us-west-2.amazonaws.com
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9975194Z   ECR_REPOSITORY: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9976268Z   ECS_CLUSTER: pii-redaction-cluster
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9978129Z   ECS_SERVICE: pii-redaction-service
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9979678Z   TASK_DEFINITION_FAMILY: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9980821Z   CONTAINER_NAME: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:54.9981833Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1085892Z Syncing repository: ben-gid/pii_redaction
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1089713Z ##[group]Getting Git version info
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1092079Z Working directory is '/home/runner/work/pii_redaction/pii_redaction'
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1095486Z [command]/usr/bin/git version
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1118962Z git version 2.55.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1143472Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1160437Z Temporarily overriding HOME='/home/runner/work/_temp/7b9fe940-4f99-4b2c-97f8-1f73a83e4781' before making global git config changes
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1164753Z Adding repository directory to the temporary git global config as a safe directory
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1274073Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pii_redaction/pii_redaction
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1282251Z Deleting the contents of '/home/runner/work/pii_redaction/pii_redaction'
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1285930Z ##[group]Initializing the repository
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1288537Z [command]/usr/bin/git init /home/runner/work/pii_redaction/pii_redaction
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1366437Z hint: Using 'master' as the name for the initial branch. This default branch name
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1369724Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1372728Z hint: to use in all of your new repositories, which will suppress this warning,
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1375315Z hint: call:
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1376694Z hint:
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1378558Z hint: 	git config --global init.defaultBranch <name>
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1380590Z hint:
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1382512Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1385482Z hint: 'development'. The just-created branch can be renamed via this command:
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1393693Z hint:
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1395342Z hint: 	git branch -m <name>
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1397246Z hint:
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1399737Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1403945Z Initialized empty Git repository in /home/runner/work/pii_redaction/pii_redaction/.git/
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1410504Z [command]/usr/bin/git remote add origin https://github.com/ben-gid/pii_redaction
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1470305Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1472126Z ##[group]Disabling automatic garbage collection
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1475862Z [command]/usr/bin/git config --local gc.auto 0
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1518270Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1520686Z ##[group]Setting up auth
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1525612Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.1564366Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.2077148Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.2120814Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.2411038Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.2450272Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.2736096Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.2781012Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.2791981Z ##[group]Fetching the repository
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.2796688Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7578eaabb577e6e946a1fd75d63c2ccd64c09b5f:refs/remotes/origin/main
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7220484Z From https://github.com/ben-gid/pii_redaction
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7221944Z  * [new ref]         7578eaabb577e6e946a1fd75d63c2ccd64c09b5f -> origin/main
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7228205Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7228942Z ##[group]Determining the checkout info
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7230475Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7237879Z [command]/usr/bin/git sparse-checkout disable
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7295228Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7332616Z ##[group]Checking out the ref
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7338678Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7465125Z Switched to a new branch 'main'
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7466660Z branch 'main' set up to track 'origin/main'.
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7472869Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7525667Z [command]/usr/bin/git log -1 --format=%H
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7553263Z 7578eaabb577e6e946a1fd75d63c2ccd64c09b5f
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7826454Z ##[group]Run aws-actions/configure-aws-credentials@v4
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7826837Z with:
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7827259Z   role-to-assume: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7827864Z   aws-region: us-west-2
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7828117Z   audience: sts.amazonaws.com
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7828385Z   output-env-credentials: true
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7828650Z env:
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7828850Z   AWS_REGION: us-west-2
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7829177Z   ECR_REGISTRY: 618642321086.dkr.ecr.us-west-2.amazonaws.com
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7829541Z   ECR_REPOSITORY: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7829830Z   ECS_CLUSTER: pii-redaction-cluster
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7830115Z   ECS_SERVICE: pii-redaction-service
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7830420Z   TASK_DEFINITION_FAMILY: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7830722Z   CONTAINER_NAME: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:55.7830985Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.1902323Z Assuming role with OIDC
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3044725Z Authenticated as assumedRoleId AROAZACPUV27A6WL2LG34:GitHubActions
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3505423Z ##[group]Run aws-actions/amazon-ecr-login@v2
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3505807Z with:
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3506035Z   mask-password: true
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3506289Z   registry-type: private
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3506552Z   skip-logout: false
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3506778Z env:
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3506992Z   AWS_REGION: us-west-2
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3507308Z   ECR_REGISTRY: 618642321086.dkr.ecr.us-west-2.amazonaws.com
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3508041Z   ECR_REPOSITORY: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3508347Z   ECS_CLUSTER: pii-redaction-cluster
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3508647Z   ECS_SERVICE: pii-redaction-service
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3508945Z   TASK_DEFINITION_FAMILY: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3509264Z   CONTAINER_NAME: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3509548Z   AWS_DEFAULT_REGION: us-west-2
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3509920Z   AWS_ACCESS_KEY_ID: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3510280Z   AWS_SECRET_ACCESS_KEY: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3514764Z   AWS_SESSION_TOKEN: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.3515042Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.4624450Z Using environment variable credentials.
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.4872302Z @aws-sdk/core/protocols - WARN - JsonCodec2: you have called a string method on a Uint8Array request body. It has been automatically converted to string. In a future version this will throw an error.
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.5944460Z Logging into registry 618642321086.dkr.ecr.us-west-2.amazonaws.com
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.8916345Z ##[group]Run IMAGE_URI=618642321086.dkr.ecr.us-west-2.amazonaws.com/pii-redaction-api:$IMAGE_TAG
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.8917195Z IMAGE_URI=618642321086.dkr.ecr.us-west-2.amazonaws.com/pii-redaction-api:$IMAGE_TAG
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.8918071Z docker build -t $IMAGE_URI .
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.8918402Z docker push $IMAGE_URI
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.8918721Z echo "image=$IMAGE_URI" >> $GITHUB_OUTPUT
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9090575Z shell: /usr/bin/bash -e {0}
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9090942Z env:
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9091224Z   AWS_REGION: us-west-2
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9091645Z   ECR_REGISTRY: 618642321086.dkr.ecr.us-west-2.amazonaws.com
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9092141Z   ECR_REPOSITORY: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9092539Z   ECS_CLUSTER: pii-redaction-cluster
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9092925Z   ECS_SERVICE: pii-redaction-service
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9093326Z   TASK_DEFINITION_FAMILY: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9093790Z   CONTAINER_NAME: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9094378Z   AWS_DEFAULT_REGION: us-west-2
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9094857Z   AWS_ACCESS_KEY_ID: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9095318Z   AWS_SECRET_ACCESS_KEY: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9100763Z   AWS_SESSION_TOKEN: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9101092Z   IMAGE_TAG: 7578eaabb577e6e946a1fd75d63c2ccd64c09b5f
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:56.9101425Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:57.4665438Z #0 building with "default" instance using docker driver
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:57.4666270Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:57.4666679Z #1 [internal] load build definition from Dockerfile
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:57.4667749Z #1 transferring dockerfile: 810B done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:57.4668470Z #1 DONE 0.0s
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:57.4668879Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:57.4669409Z #2 [internal] load metadata for ghcr.io/astral-sh/uv:latest
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:57.6743266Z #2 ...
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:57.6743593Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:57.6744039Z #3 [auth] library/python:pull token for registry-1.docker.io
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:57.6744721Z #3 DONE 0.0s
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:57.8246646Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:57.8248280Z #4 [internal] load metadata for docker.io/library/python:3.14-slim
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.0030838Z #4 ...
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.0031199Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.0031499Z #2 [internal] load metadata for ghcr.io/astral-sh/uv:latest
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.0031891Z #2 DONE 0.7s
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.1380828Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.1381685Z #4 [internal] load metadata for docker.io/library/python:3.14-slim
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.1382369Z #4 DONE 0.8s
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.3092102Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.3092861Z #5 [internal] load .dockerignore
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.3093512Z #5 transferring context: 2B done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.3094015Z #5 DONE 0.0s
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.3094259Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.3094449Z #6 [internal] load build context
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.3095002Z #6 transferring context: 489.42kB 0.0s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.3095549Z #6 DONE 0.0s
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.3095774Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.3097988Z #7 FROM ghcr.io/astral-sh/uv:latest@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.3100525Z #7 resolve ghcr.io/astral-sh/uv:latest@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff 0.0s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.3102261Z #7 sha256:c8ca5d962b54eadac791008a11730a7a89f7d2aeec5d4cbb9f4f1d2181b18142 98B / 98B 0.1s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.4430788Z #7 sha256:7c79a68fb7de557c5181ba22e4558a1efd745dfdcdb341514122d5690616b057 19.24MB / 19.24MB 0.2s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.5656966Z #7 extracting sha256:7c79a68fb7de557c5181ba22e4558a1efd745dfdcdb341514122d5690616b057
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.7436401Z #7 extracting sha256:7c79a68fb7de557c5181ba22e4558a1efd745dfdcdb341514122d5690616b057 0.3s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.7438261Z #7 DONE 0.6s
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.7438863Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.7439560Z #8 [stage-0 1/8] FROM docker.io/library/python:3.14-slim@sha256:35caba83af2fe6da9a5d922f9b0156f21d1246a48278c58a08bd253303ba42e8
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.7441377Z #8 resolve docker.io/library/python:3.14-slim@sha256:35caba83af2fe6da9a5d922f9b0156f21d1246a48278c58a08bd253303ba42e8 0.0s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.7442877Z #8 sha256:2cb672340c81d54eae68bd73635134ad5ede9da3664d3d638e94bae1666adae8 12.39MB / 12.39MB 0.1s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.7444157Z #8 sha256:c8c008b474ac76c5b59e7ad8bf45f234e69d9d618d800de57ec7b157be08381d 1.29MB / 1.29MB 0.2s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.7445379Z #8 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 29.84MB / 29.84MB 0.3s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.7446610Z #8 sha256:1484fb1dde9f1e72e81c3217b4081dbca2ff3cd75d9f7a4dbdd5ed9a9ab609d4 250B / 250B 0.2s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.7447979Z #8 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.9039618Z #8 ...
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.9039889Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.9040562Z #7 FROM ghcr.io/astral-sh/uv:latest@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.9041367Z #7 extracting sha256:c8ca5d962b54eadac791008a11730a7a89f7d2aeec5d4cbb9f4f1d2181b18142 done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:58.9042207Z #7 DONE 0.6s
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.0531725Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.2970484Z #8 [stage-0 1/8] FROM docker.io/library/python:3.14-slim@sha256:35caba83af2fe6da9a5d922f9b0156f21d1246a48278c58a08bd253303ba42e8
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.2972015Z #8 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 0.7s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.2972900Z #8 DONE 1.1s
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.5195955Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.5197647Z #8 [stage-0 1/8] FROM docker.io/library/python:3.14-slim@sha256:35caba83af2fe6da9a5d922f9b0156f21d1246a48278c58a08bd253303ba42e8
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.5199116Z #8 extracting sha256:c8c008b474ac76c5b59e7ad8bf45f234e69d9d618d800de57ec7b157be08381d 0.1s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.5200250Z #8 extracting sha256:2cb672340c81d54eae68bd73635134ad5ede9da3664d3d638e94bae1666adae8
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.7183325Z #8 extracting sha256:2cb672340c81d54eae68bd73635134ad5ede9da3664d3d638e94bae1666adae8 0.3s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.7184298Z #8 DONE 1.6s
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.8854727Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.8855994Z #8 [stage-0 1/8] FROM docker.io/library/python:3.14-slim@sha256:35caba83af2fe6da9a5d922f9b0156f21d1246a48278c58a08bd253303ba42e8
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.8856982Z #8 extracting sha256:1484fb1dde9f1e72e81c3217b4081dbca2ff3cd75d9f7a4dbdd5ed9a9ab609d4 0.0s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.8857784Z #8 DONE 1.6s
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.8857933Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:28:59.8858160Z #9 [stage-0 2/8] COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:02.3893300Z #9 DONE 2.7s
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:02.5649534Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:02.5650085Z #10 [stage-0 3/8] WORKDIR /app
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:02.5650754Z #10 DONE 0.0s
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:02.5651106Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:02.5651411Z #11 [stage-0 4/8] COPY pyproject.toml uv.lock ./
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:02.5652226Z #11 DONE 0.0s
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:02.5652533Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:02.5653078Z #12 [stage-0 5/8] RUN uv sync --frozen --only-group docker --no-install-project
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:02.7882653Z #12 0.373 Using CPython 3.14.9 interpreter at: /usr/local/bin/python3
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:02.7883357Z #12 0.373 Creating virtual environment at: .venv
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.0605788Z #12 0.490 Downloading pygments (1.2MiB)
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.0606533Z #12 0.490 Downloading numpy (15.9MiB)
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.0607045Z #12 0.491 Downloading tokenizers (3.1MiB)
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.0607802Z #12 0.493 Downloading hf-xet (4.3MiB)
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.0608298Z #12 0.495 Downloading pydantic-core (2.0MiB)
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.0608857Z #12 0.495 Downloading transformers (10.6MiB)
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.0609413Z #12 0.496 Downloading uvloop (4.1MiB)
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.1650873Z #12 0.750  Downloaded pydantic-core
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.1651796Z #12 0.750  Downloaded pygments
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.3584438Z #12 0.765  Downloaded tokenizers
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.3608120Z #12 0.776  Downloaded hf-xet
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.3608620Z #12 0.793  Downloaded uvloop
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.4620491Z #12 1.048  Downloaded numpy
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.5868503Z #12 1.172  Downloaded transformers
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.7101979Z #12 1.173 Prepared 58 packages in 795ms
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.7102915Z #12 1.296 Installed 58 packages in 122ms
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8624736Z #12 1.296  + annotated-doc==0.0.4
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8629790Z #12 1.297  + annotated-types==0.7.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8657639Z #12 1.297  + anyio==4.14.1
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8658135Z #12 1.297  + certifi==2026.6.17
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8658605Z #12 1.297  + click==8.4.2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8659023Z #12 1.297  + deprecated==1.3.1
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8659483Z #12 1.297  + detect-installer==0.1.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8659806Z #12 1.297  + dnspython==2.8.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8660106Z #12 1.297  + email-validator==2.3.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8660402Z #12 1.297  + fastapi==0.138.2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8660679Z #12 1.297  + fastapi-cli==0.0.27
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8660964Z #12 1.297  + fastapi-cloud-cli==0.21.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8661249Z #12 1.297  + fastar==0.11.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8661513Z #12 1.297  + filelock==3.29.4
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8661772Z #12 1.297  + fsspec==2026.4.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8662044Z #12 1.297  + h11==0.16.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8662649Z #12 1.297  + hf-xet==1.5.1
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8662901Z #12 1.297  + httpcore==1.0.9
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8663155Z #12 1.297  + httptools==0.8.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8663418Z #12 1.297  + httpx==0.28.1
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8663668Z #12 1.297  + huggingface-hub==1.21.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8663947Z #12 1.297  + idna==3.18
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8664203Z #12 1.297  + jinja2==3.1.6
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8664442Z #12 1.297  + limits==5.8.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8664688Z #12 1.297  + markdown-it-py==4.2.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8664974Z #12 1.297  + markupsafe==3.0.3
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8665226Z #12 1.297  + mdurl==0.1.2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8665470Z #12 1.297  + numpy==2.5.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8665709Z #12 1.297  + packaging==26.2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8665980Z #12 1.297  + pydantic==2.13.4
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8666240Z #12 1.297  + pydantic-core==2.46.4
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8666534Z #12 1.297  + pydantic-extra-types==2.11.1
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8666827Z #12 1.297  + pydantic-settings==2.14.2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8667123Z #12 1.297  + pygments==2.20.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8667797Z #12 1.297  + python-dotenv==1.2.2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8668121Z #12 1.297  + python-multipart==0.0.32
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8668419Z #12 1.297  + pyyaml==6.0.3
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8668668Z #12 1.297  + regex==2026.6.28
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8668921Z #12 1.297  + rich==15.0.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8669168Z #12 1.297  + rich-toolkit==0.20.1
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8669434Z #12 1.297  + rignore==0.7.6
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8669681Z #12 1.297  + safetensors==0.8.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8669973Z #12 1.297  + sentry-sdk==2.63.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8670222Z #12 1.297  + shellingham==1.5.4
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8670478Z #12 1.297  + slowapi==0.1.10
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8670721Z #12 1.297  + starlette==1.3.1
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8670978Z #12 1.297  + tokenizers==0.22.2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8671223Z #12 1.297  + tqdm==4.68.3
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8671468Z #12 1.297  + transformers==5.12.1
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8671723Z #12 1.297  + typer==0.25.1
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8671989Z #12 1.297  + typing-extensions==4.15.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8672287Z #12 1.297  + typing-inspection==0.4.2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8672567Z #12 1.297  + urllib3==2.7.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8672817Z #12 1.297  + uvicorn==0.49.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8673061Z #12 1.297  + uvloop==0.22.1
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8673310Z #12 1.297  + watchfiles==1.2.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8673564Z #12 1.297  + websockets==16.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:03.8673816Z #12 1.297  + wrapt==2.2.2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:04.0235941Z #12 DONE 1.6s
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:04.1747890Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:04.1749460Z #13 [stage-0 6/8] RUN uv pip install torch     --index-url https://download.pytorch.org/whl/cpu     --reinstall
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:04.8385173Z #13 0.814 Resolved 10 packages in 385ms
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:04.9937185Z #13 0.822 Downloading sympy (6.0MiB)
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:04.9938792Z #13 0.822 Downloading networkx (2.0MiB)
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:04.9939388Z #13 0.822 Downloading setuptools (1.2MiB)
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:04.9939914Z #13 0.829 Downloading torch (187.2MiB)
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:04.9940738Z #13 0.969  Downloaded setuptools
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:05.1853104Z #13 1.011  Downloaded networkx
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:05.2040540Z #13 1.180  Downloaded sympy
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.0990226Z #13 4.075  Downloaded torch
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.2600486Z #13 4.075 Prepared 10 packages in 3.26s
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.2600963Z #13 4.085 Uninstalled 5 packages in 9ms
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.5019585Z #13 4.477 Installed 10 packages in 392ms
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.6543921Z #13 4.477  - filelock==3.29.4
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.6544501Z #13 4.478  + filelock==3.32.3
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.6545021Z #13 4.478  - fsspec==2026.4.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.6545488Z #13 4.478  + fsspec==2026.7.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.6545959Z #13 4.478  ~ jinja2==3.1.6
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.6546435Z #13 4.478  ~ markupsafe==3.0.3
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.6546932Z #13 4.478  + mpmath==1.3.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.6547696Z #13 4.478  + networkx==3.6.1
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.6548164Z #13 4.479  + setuptools==78.1.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.6548612Z #13 4.479  + sympy==1.14.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.6549473Z #13 4.479  + torch==2.14.1+cpu
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.6549939Z #13 4.479  - typing-extensions==4.15.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:08.6550448Z #13 4.479  + typing-extensions==4.16.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:10.2834020Z #13 DONE 6.3s
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:10.4347873Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:10.4348546Z #14 [stage-0 7/8] COPY pii_redaction/ pii_redaction/
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:10.4721970Z #14 DONE 0.2s
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:10.6401951Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:10.6402869Z #15 [stage-0 8/8] COPY api/ api/
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:10.6403893Z #15 DONE 0.0s
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:10.6404325Z
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:10.6404657Z #16 exporting to image
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:10.6405349Z #16 exporting layers
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:35.2885442Z #16 exporting layers 24.8s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:35.4752517Z #16 exporting manifest sha256:57dde891fb36dd00d7cb726425c937910242f7356f977d3fd2de48f8aa6feaf5 done
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:35.4753828Z #16 exporting config sha256:1c03d8deab923e1c49ed9ba1499fcb0eab069b25d5558346b25196cf90a5e56f done
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:35.4755210Z #16 exporting attestation manifest sha256:f39404b67b87de8164fa1da09f6b9976b6b3754477952c11d40f1caeddbf449a 0.0s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:35.4756623Z #16 exporting manifest list sha256:eee145e01fd39922cb6acdab98e5b5ef245fd52b8da135c4f7464e5a2aceab13 done
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:35.4758240Z #16 naming to 618642321086.dkr.ecr.us-west-2.amazonaws.com/pii-redaction-api:7578eaabb577e6e946a1fd75d63c2ccd64c09b5f done
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:35.4759721Z #16 unpacking to 618642321086.dkr.ecr.us-west-2.amazonaws.com/pii-redaction-api:7578eaabb577e6e946a1fd75d63c2ccd64c09b5f
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.6638407Z #16 unpacking to 618642321086.dkr.ecr.us-west-2.amazonaws.com/pii-redaction-api:7578eaabb577e6e946a1fd75d63c2ccd64c09b5f 9.3s done
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.7391280Z #16 DONE 34.2s
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.7605161Z The push refers to repository [618642321086.dkr.ecr.us-west-2.amazonaws.com/pii-redaction-api]
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.8631473Z c8c008b474ac: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.8632693Z 2cb672340c81: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.8633438Z 1484fb1dde9f: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.8636317Z d2bf06487b07: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.8636834Z 85e6be5dacfe: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.8637529Z 35d63d26425f: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.8638038Z f1ece637f9c0: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.8638589Z 96b7b7bdbf18: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.8639087Z 9e81e390fd08: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.8639610Z 0485a6104ec6: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.8640126Z 638cd8579bbe: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.8640650Z f2be67225471: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.9622000Z 638cd8579bbe: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.9622919Z c8c008b474ac: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.9624178Z 2cb672340c81: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.9624929Z 1484fb1dde9f: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.9625290Z d2bf06487b07: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.9625650Z 85e6be5dacfe: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.9626170Z 35d63d26425f: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.9626525Z f1ece637f9c0: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.9626871Z 96b7b7bdbf18: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.9627470Z 9e81e390fd08: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:44.9627817Z 0485a6104ec6: Waiting
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:45.2623930Z 85e6be5dacfe: Pushed
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:45.2626791Z 35d63d26425f: Pushed
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:45.2629278Z 0485a6104ec6: Pushed
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:45.2631028Z 638cd8579bbe: Pushed
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:45.2633234Z 1484fb1dde9f: Pushed
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:45.3628722Z f1ece637f9c0: Pushed
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:45.4623086Z c8c008b474ac: Pushed
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:45.6623397Z 2cb672340c81: Pushed
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:45.9625832Z f2be67225471: Pushed
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:46.3629950Z 96b7b7bdbf18: Pushed
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:48.6631157Z 9e81e390fd08: Pushed
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.0626644Z d2bf06487b07: Pushed
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5059529Z 7578eaabb577e6e946a1fd75d63c2ccd64c09b5f: digest: sha256:eee145e01fd39922cb6acdab98e5b5ef245fd52b8da135c4f7464e5a2aceab13 size: 856
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5146037Z ##[group]Run aws ecs describe-task-definition \
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5146481Z aws ecs describe-task-definition \
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5146855Z   --task-definition pii-redaction-api \
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5147210Z   --query taskDefinition \
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5148147Z   > task-definition.json
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5208392Z shell: /usr/bin/bash -e {0}
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5208671Z env:
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5208900Z   AWS_REGION: us-west-2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5209222Z   ECR_REGISTRY: 618642321086.dkr.ecr.us-west-2.amazonaws.com
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5209621Z   ECR_REPOSITORY: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5209927Z   ECS_CLUSTER: pii-redaction-cluster
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5210225Z   ECS_SERVICE: pii-redaction-service
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5210535Z   TASK_DEFINITION_FAMILY: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5210853Z   CONTAINER_NAME: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5211143Z   AWS_DEFAULT_REGION: us-west-2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5211751Z   AWS_ACCESS_KEY_ID: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5212125Z   AWS_SECRET_ACCESS_KEY: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5216903Z   AWS_SESSION_TOKEN: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:49.5217154Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3763179Z ##[group]Run aws-actions/amazon-ecs-render-task-definition@v1
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3763615Z with:
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3763869Z   task-definition: task-definition.json
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3764202Z   container-name: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3764765Z   image: 618642321086.dkr.ecr.us-west-2.amazonaws.com/pii-redaction-api:7578eaabb577e6e946a1fd75d63c2ccd64c09b5f
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3765308Z env:
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3765513Z   AWS_REGION: us-west-2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3765829Z   ECR_REGISTRY: 618642321086.dkr.ecr.us-west-2.amazonaws.com
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3766253Z   ECR_REPOSITORY: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3766570Z   ECS_CLUSTER: pii-redaction-cluster
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3766863Z   ECS_SERVICE: pii-redaction-service
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3767161Z   TASK_DEFINITION_FAMILY: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3767770Z   CONTAINER_NAME: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3768090Z   AWS_DEFAULT_REGION: us-west-2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3768537Z   AWS_ACCESS_KEY_ID: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3768892Z   AWS_SECRET_ACCESS_KEY: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3773514Z   AWS_SESSION_TOKEN: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.3773775Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.4898305Z Task definition file will be used.
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5081823Z ##[group]Run aws-actions/amazon-ecs-deploy-task-definition@v2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5082262Z with:
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5082645Z   task-definition: /home/runner/work/_temp/task-definition--2757-2K1sCheI6RQ5-.json
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5083122Z   cluster: pii-redaction-cluster
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5083405Z   service: pii-redaction-service
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5083694Z   wait-for-service-stability: true
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5083962Z env:
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5084178Z   AWS_REGION: us-west-2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5084486Z   ECR_REGISTRY: 618642321086.dkr.ecr.us-west-2.amazonaws.com
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5084859Z   ECR_REPOSITORY: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5085153Z   ECS_CLUSTER: pii-redaction-cluster
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5085465Z   ECS_SERVICE: pii-redaction-service
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5085766Z   TASK_DEFINITION_FAMILY: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5086085Z   CONTAINER_NAME: pii-redaction-api
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5086393Z   AWS_DEFAULT_REGION: us-west-2
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5086923Z   AWS_ACCESS_KEY_ID: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5087277Z   AWS_SECRET_ACCESS_KEY: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5092132Z   AWS_SESSION_TOKEN: ***
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:54.5092387Z ##[endgroup]
+build and deploy	UNKNOWN STEP	2026-10-26T20:29:55.2260425Z Deployment started. Watch this deployment's progress in the Amazon ECS console: https://us-west-2.console.aws.amazon.com/ecs/v2/clusters/pii-redaction-cluster/services/pii-redaction-service/deployments?region=us-west-2
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.2190220Z Deployment ecs-svc/9295314396334440700 verified: rolloutState=COMPLETED
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.2354278Z Post job cleanup.
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.3045517Z Logging out of registry 618642321086.dkr.ecr.us-west-2.amazonaws.com
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.3490584Z Post job cleanup.
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.4759059Z Post job cleanup.
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.5698048Z [command]/usr/bin/git version
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.5744858Z git version 2.55.0
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.5792647Z Temporarily overriding HOME='/home/runner/work/_temp/4776d9af-88b8-4388-a42e-56f15930e3a5' before making global git config changes
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.5794761Z Adding repository directory to the temporary git global config as a safe directory
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.5796962Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pii_redaction/pii_redaction
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.5841840Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.5881577Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.6209456Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.6235102Z http.https://github.com/.extraheader
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.6248593Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.6286630Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.6619746Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.6661148Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.7123613Z Cleaning up orphan processes
+build and deploy	UNKNOWN STEP	2026-10-26T20:37:27.7508335Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, aws-actions/configure-aws-credentials@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+update dns / point DNS at running task	UNKNOWN STEP	﻿2026-10-26T20:37:34.3836742Z Current runner version: '2.338.0'
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3874197Z ##[group]Runner Image Provisioner
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3875732Z Hosted Compute Agent
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3876948Z Version: 20261021.618
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3878398Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3879759Z Build Date: 2026-10-21T00:45:21Z
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3881546Z Worker ID: {39efca1e-2980-4645-9dd1-2a4405dd5b07}
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3882875Z Region: centralus
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3883799Z Cloud: Azure
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3885177Z ##[endgroup]
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3887544Z ##[group]Operating System
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3888810Z Ubuntu
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3889730Z 26.04.1
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3890631Z LTS
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3891561Z ##[endgroup]
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3892446Z ##[group]Runner Image
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3893610Z Image: ubuntu-26.04
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3894927Z Version: 20261012.163.1
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3897126Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261012.163/images/ubuntu/Ubuntu2604-Readme.md
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3900099Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261012.163
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3902067Z ##[endgroup]
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3904560Z ##[group]GITHUB_TOKEN Permissions
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3907603Z Contents: read
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3908868Z Metadata: read
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3909960Z ##[endgroup]
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3912966Z Secret source: Actions
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3915163Z Cache mode: write
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.3916794Z Prepare workflow directory
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.4413726Z Prepare all required actions
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.4491882Z Getting action download info
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:34.6880509Z Download action repository 'aws-actions/configure-aws-credentials@v4' (SHA:7474bc4690e29a8392af63c5b98e7449536d5c3a)
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.2306527Z Uses: ben-gid/pii_redaction/.github/workflows/dns-sync.yml@refs/heads/main (7578eaabb577e6e946a1fd75d63c2ccd64c09b5f)
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.2312455Z Complete job name: update dns / point DNS at running task
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.3310312Z ##[group]Run aws-actions/configure-aws-credentials@v4
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.3311616Z with:
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.3312438Z   role-to-assume: ***
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.3312955Z   aws-region: us-west-2
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.3313488Z   audience: sts.amazonaws.com
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.3314254Z   output-env-credentials: true
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.3315052Z env:
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.3315511Z   AWS_REGION: us-west-2
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.3316043Z   ECS_CLUSTER: pii-redaction-cluster
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.3316655Z   ECS_SERVICE: pii-redaction-service
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.3317255Z   DNS_NAME: pii-redaction.bengid.dev
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.3317815Z ##[endgroup]
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:35.9078761Z Assuming role with OIDC
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.1387962Z Authenticated as assumedRoleId AROAZACPUV27A6WL2LG34:GitHubActions
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2292656Z ##[group]Run set -euo pipefail
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2294632Z set -euo pipefail
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2296028Z
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2297670Z # ponytail: single-task service, so tasks[0] is the whole answer.
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2300500Z # If desiredCount ever goes above 1, this needs a load balancer, not a smarter query.
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2302860Z TASK_ARN=$(aws ecs list-tasks \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2304589Z   --cluster "$ECS_CLUSTER" \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2306198Z   --service-name "$ECS_SERVICE" \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2307809Z   --desired-status RUNNING \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2309398Z   --query "taskArns[0]" --output text)
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2311084Z
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2312437Z if [ "$TASK_ARN" = "None" ] || [ -z "$TASK_ARN" ]; then
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2314443Z   echo "No running task in $ECS_SERVICE"
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2316059Z   exit 1
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2317241Z fi
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2318324Z
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2319504Z ENI_ID=$(aws ecs describe-tasks \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2321065Z   --cluster "$ECS_CLUSTER" \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2322795Z   --tasks "$TASK_ARN" \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2325001Z   --query "tasks[0].attachments[0].details[?name=='networkInterfaceId'].value" \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2327220Z   --output text)
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2328515Z
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2329844Z NEW_IP=$(aws ec2 describe-network-interfaces \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2331643Z   --network-interface-ids "$ENI_ID" \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2333547Z   --query "NetworkInterfaces[0].Association.PublicIp" \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2335571Z   --output text)
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2336851Z
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2337970Z case "$NEW_IP" in
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2339331Z   [0-9]*.[0-9]*.[0-9]*.[0-9]*) ;;
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2341120Z   *) echo "Task has no public IP (got '$NEW_IP')"; exit 1 ;;
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2342917Z esac
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2344161Z
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2345467Z RECORDS=$(curl -sf -X GET \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2348142Z   "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/dns_records?type=A&name=${DNS_NAME}" \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2351239Z   -H "Authorization: ***")
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2352642Z
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2354070Z COUNT=$(echo "$RECORDS" | jq '.result | length')
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2355739Z if [ "$COUNT" != "1" ]; then
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2357619Z   echo "Expected exactly 1 A record for ${DNS_NAME}, found ${COUNT}:"
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2359953Z   echo "$RECORDS" | jq -r '.result[] | "  \(.id) -> \(.content)"'
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2361735Z   exit 1
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2362847Z fi
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2363991Z
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2365328Z RECORD_ID=$(echo "$RECORDS" | jq -r '.result[0].id')
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2367289Z OLD_IP=$(echo "$RECORDS" | jq -r '.result[0].content')
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2369296Z PROXIED=$(echo "$RECORDS" | jq -r '.result[0].proxied')
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2370987Z
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2372075Z if [ "$OLD_IP" = "$NEW_IP" ]; then
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2373621Z   echo "DNS already correct: $NEW_IP"
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2375203Z   exit 0
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2376255Z fi
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2377264Z
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2378332Z RESPONSE=$(curl -s -X PATCH \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2380675Z   "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/dns_records/${RECORD_ID}" \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2383366Z   -H "Authorization: ***" \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2385019Z   -H "Content-Type: application/json" \
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2387469Z   --data "{\"type\":\"A\",\"name\":\"${DNS_NAME}\",\"content\":\"${NEW_IP}\",\"proxied\":${PROXIED}}")
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2389604Z
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2390977Z if [ "$(echo "$RESPONSE" | jq -r '.success')" != "true" ]; then
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2392906Z   echo "Cloudflare update failed: $RESPONSE"
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2394594Z   exit 1
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2395644Z fi
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2396644Z
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2397787Z echo "DNS updated: $OLD_IP -> $NEW_IP"
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2581410Z shell: /usr/bin/bash -e {0}
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2582799Z env:
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2584064Z   AWS_REGION: us-west-2
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2585383Z   ECS_CLUSTER: pii-redaction-cluster
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2586870Z   ECS_SERVICE: pii-redaction-service
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2588314Z   DNS_NAME: pii-redaction.bengid.dev
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2589694Z   AWS_DEFAULT_REGION: us-west-2
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2591222Z   AWS_ACCESS_KEY_ID: ***
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2592816Z   AWS_SECRET_ACCESS_KEY: ***
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2616813Z   AWS_SESSION_TOKEN: ***
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2618658Z   CLOUDFLARE_API_TOKEN: ***
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2620115Z   CLOUDFLARE_ZONE_ID: ***
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:36.2621296Z ##[endgroup]
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:40.5262843Z DNS updated: 35.90.154.82 -> 34.211.110.244
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:40.5453438Z Post job cleanup.
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:40.6679929Z Cleaning up orphan processes
+update dns / point DNS at running task	UNKNOWN STEP	2026-10-26T20:37:40.7130114Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: aws-actions/configure-aws-credentials@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
