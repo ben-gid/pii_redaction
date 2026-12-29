@@ -13,9 +13,9 @@ A production-ready **API and CLI** that detects and redacts personally identifia
 **Stack:** DeBERTa-v3 · HuggingFace Transformers · FastAPI · Docker · Google Cloud Run (previously [AWS ECS Fargate](docs/aws-ecs-fargate/README.md))
 
 **Models on HuggingFace Hub:**
-- [`bengid/pii-redaction-deberta-base`](https://huggingface.co/bengid/pii-redaction-deberta-base) — 86M params, macro F1 0.9557 (best accuracy)
-- [`bengid/pii-redaction-deberta-small`](https://huggingface.co/bengid/pii-redaction-deberta-small) — 44M params, macro F1 0.9517 (best latency)
-- [`bengid/pii-redaction-deberta-xsmall`](https://huggingface.co/bengid/pii-redaction-deberta-xsmall) — 22M params, macro F1 0.9424 (smallest footprint)
+- [`bengid/pii-redaction-deberta-base`](https://huggingface.co/bengid/pii-redaction-deberta-base) — 86M params, test micro F1 0.9564 (best accuracy)
+- [`bengid/pii-redaction-deberta-small`](https://huggingface.co/bengid/pii-redaction-deberta-small) — 44M params, test micro F1 0.9497 (best latency)
+- [`bengid/pii-redaction-deberta-xsmall`](https://huggingface.co/bengid/pii-redaction-deberta-xsmall) — 22M params, test micro F1 0.9422 (smallest footprint)
 
 ---
 
@@ -108,19 +108,19 @@ The model detects and redacts **27 PII entity types**, grouped by category:
 
 ## Model Performance
 
-Evaluated on the English validation subset (3,973 examples) of [`ai4privacy/pii-masking-300k`](https://huggingface.co/datasets/ai4privacy/pii-masking-300k).
+Evaluated on the English subset of [`ai4privacy/pii-masking-300k`](https://huggingface.co/datasets/ai4privacy/pii-masking-300k). Test F1 is on the held-out test split (3,973 examples); precision and recall are on the validation split (3,973 examples).
 
-| Model | Macro F1 | Precision | Recall | Params | Inference* | Best For |
-|-------|----------|-----------|--------|--------|------------|----------|
-| [Base](https://huggingface.co/bengid/pii-redaction-deberta-base) | **0.9557** | 0.9507 | 0.9607 | 86M | ~11.7ms | Accuracy |
-| [Small](https://huggingface.co/bengid/pii-redaction-deberta-small) | 0.9517 | 0.9464 | 0.9572 | 44M | **~6.5ms** | Latency |
-| [XSmall](https://huggingface.co/bengid/pii-redaction-deberta-xsmall) | 0.9424 | — | — | **22M** | ~11.6ms† | Memory |
+| Model | Test micro F1 | Test macro F1 | Precision (val) | Recall (val) | Params | Inference* | Best For |
+|-------|---------------|---------------|-----------------|--------------|--------|------------|----------|
+| [Base](https://huggingface.co/bengid/pii-redaction-deberta-base) | **0.9564** | 0.9447 | 0.9507 | 0.9607 | 86M | ~11.7ms | Accuracy |
+| [Small](https://huggingface.co/bengid/pii-redaction-deberta-small) | 0.9497 | 0.9364 | 0.9464 | 0.9572 | 44M | **~6.5ms** | Latency |
+| [XSmall](https://huggingface.co/bengid/pii-redaction-deberta-xsmall) | 0.9422 | 0.9268 | — | — | **22M** | ~11.6ms† | Memory |
 
 *Inference on RTX 5070, single sample.
 †XSmall latency note: see [model card](https://huggingface.co/bengid/pii-redaction-deberta-xsmall/#latency-note).
 
 <details>
-<summary>Per-entity F1 breakdown (base model)</summary>
+<summary>Per-entity F1 breakdown (base model, validation split)</summary>
 
 | Entity | F1 | Support |
 |--------|----|---------|
@@ -153,7 +153,7 @@ Evaluated on the English validation subset (3,973 examples) of [`ai4privacy/pii-
 | USERNAME | 0.9687 | 1,295 |
 
 > [!NOTE]
-> Name entities (`GIVENNAME`, `LASTNAME`) score 0.10–0.20 below macro F1. Secondary/tertiary occurrences (e.g. `LASTNAME2`, `LASTNAME3`) have far less training support (105–313 examples vs. 900–1,100 for primaries), and names are inherently context-dependent without surrounding cues like titles or formal structure.
+> Name entities (`GIVENNAME`, `LASTNAME`) score 0.08–0.23 below the overall micro F1. Secondary/tertiary occurrences (e.g. `LASTNAME2`, `LASTNAME3`) have far less training support (105–313 examples vs. 900–1,100 for primaries), and names are inherently context-dependent without surrounding cues like titles or formal structure.
 
 </details>
 
@@ -232,7 +232,7 @@ options:
 
 - **NaN gradients from hidden fp16** — The model loaded weights in fp16 even though `fp16=False` and `bf16=True` were set, causing all weights to become NaN and the model to predict only `O`. Had to manually iterate `model.named_modules()` and cast every module to `torch.float32`.
 
-- **Name entities are structurally harder** — `GIVENNAME` and `LASTNAME` entities consistently score ~0.10–0.20 below macro F1, driven by limited training support for secondary/tertiary occurrences (`LASTNAME2/3`, `GIVENNAME2`) and names being inherently context-dependent.
+- **Name entities are structurally harder** — `GIVENNAME` and `LASTNAME` entities consistently score 0.08–0.23 below the overall micro F1, driven by limited training support for secondary/tertiary occurrences (`LASTNAME2/3`, `GIVENNAME2`) and names being inherently context-dependent.
 
 - **Tokenizer differences across architectures** — DistilBERT (WordPiece), DeBERTa (SentencePiece), and RoBERTa (BPE) each tokenize differently. The offset-alignment logic had to be rewritten per tokenizer.
 
@@ -253,11 +253,11 @@ options:
   - Trained DistilBERT baseline pipeline
 
 - [x] **Phase 2 — Model & Training**
-  - DeBERTa-v3-base: macro F1 **0.9564** on test set
-  - DeBERTa-v3-small: macro F1 **0.9497** on test set
-  - DeBERTa-v3-xsmall: macro F1 **0.9422** on test set
+  - DeBERTa-v3-base: micro F1 **0.9564** on test set
+  - DeBERTa-v3-small: micro F1 **0.9497** on test set
+  - DeBERTa-v3-xsmall: micro F1 **0.9422** on test set
   - RoBERTa-base experiment (0.9553 test F1)
-  - Custom `WeightedTokenClassificationTrainer` with class-balanced loss
+  - Custom `WeightedTokenClassificationTrainer` for class-balanced loss (a label-key bug left the weights equal, so the published models trained unweighted; since fixed)
   - Two-phase training (frozen backbone → unfrozen full fine-tune)
   - W&B logging with per-entity F1 and interactive HTML prediction tables
   - Models published to HF Hub: `bengid/pii-redaction-deberta-{base,small,xsmall}`

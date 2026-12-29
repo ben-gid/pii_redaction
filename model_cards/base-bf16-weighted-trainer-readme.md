@@ -37,10 +37,10 @@ model-index:
 
 # DeBERTa-v3-Base PII Redaction
 
-Fine-tuned [microsoft/deberta-v3-base](https://huggingface.co/microsoft/deberta-v3-base) for Named Entity Recognition targeting 27 PII entity types. Trained on the English subset of [ai4privacy/pii-masking-300k](https://huggingface.co/datasets/ai4privacy/pii-masking-300k) with a class-weighted `CrossEntropyLoss`. Achieves **0.9557 macro-F1** on the validation set.
+Fine-tuned [microsoft/deberta-v3-base](https://huggingface.co/microsoft/deberta-v3-base) for Named Entity Recognition targeting 27 PII entity types. Trained on the English subset of [ai4privacy/pii-masking-300k](https://huggingface.co/datasets/ai4privacy/pii-masking-300k) with `CrossEntropyLoss`. Achieves **0.9564 micro F1** on the held-out test split.
 
 **Recommended when** accuracy is the priority and compute is not a 
-constraint. Best overall performance (macro F1: 0.9557), particularly 
+constraint. Best overall performance (test micro F1: 0.9564), particularly 
 on rare entity types. Well-suited for offline batch processing, 
 compliance pipelines, or any server-side deployment where an extra 
 ~5ms of latency is acceptable.
@@ -80,7 +80,9 @@ The full dataset is multilingual; this model targets English text only.
 
 ## Training Procedure
 
-Two-phase Fine-tuning (frozen backbone → unfrozen) from [`microsoft/deberta-v3-base`](https://huggingface.co/microsoft/deberta-v3-base) using a weighted token-classification trainer and stage-specific learning rates.
+Two-phase Fine-tuning (frozen backbone → unfrozen) from [`microsoft/deberta-v3-base`](https://huggingface.co/microsoft/deberta-v3-base) using stage-specific learning rates.
+
+Class weighting was intended, but a label-key bug left every class weight equal, so these weights were trained with an unweighted loss. The training code has since been fixed.
 
 ### Hyperparameters
 | Parameter | Stage 1 (frozen backbone) | Stage 2 (full fine-tune) |
@@ -101,12 +103,14 @@ Evaluated on the English validation subset (3,973 examples) at the best checkpoi
 
 | Metric | Value |
 |--------|-------|
-| **F1 (macro)** | **0.9557** |
+| **F1 (micro)** | **0.9557** |
 | Precision | 0.9507 |
 | Recall | 0.9607 |
 | Token Accuracy | 0.9944 |
 
-### Per-Entity F1
+On the held-out test split (3,973 examples): **0.9564 micro F1**, 0.9447 macro F1.
+
+### Per-Entity F1 (validation)
 
 | Entity | F1 | Support |
 |--------|------|---------|
@@ -152,7 +156,7 @@ Evaluated on the English validation subset (3,973 examples) at the best checkpoi
     without surrounding cues like titles or formal structure, the model has 
     less signal to distinguish them from non-PII tokens — even the 
     best-supported name entities (LASTNAME1, GIVENNAME1) fall notably below 
-    the macro F1 of 0.9557, suggesting names are a structurally harder 
+    the overall micro F1 of 0.9557, suggesting names are a structurally harder 
     category regardless of support.
 - **Not a redaction tool by itself** — this model detects and labels PII spans; downstream redaction/masking logic must be implemented separately.
 - **Subword labeling convention** — following the HuggingFace token classification convention, only the first subword of each word was assigned its NER label during training; continuation subwords were assigned `-100` (ignored by the loss). The practical consequence is that the model predicts `O` with high confidence on continuation subwords, which can cause partial detection of multi-subword entities (e.g. `john@example.com` returned as only `john`) when using `aggregation_strategy="simple"`. Use `aggregation_strategy="first"` for inference, which is consistent with this training convention.
@@ -171,11 +175,11 @@ Evaluated on the English validation subset (3,973 examples) at the best checkpoi
 
 ## Model Comparison
 
-| Model | Macro F1 | Params (non-embedding) | Inference Speed | Best For |
-|-------|----------|------------------------|-----------------|----------|
-| [DeBERTa-v3-Base PII Redaction](https://huggingface.co/bengid/pii-redaction-deberta-base) | 0.9557 | Base (86M params) | ~11.7ms on RTX 5070 | Accuracy |
-| [DeBERTa-v3-Small PII Redaction](https://huggingface.co/bengid/pii-redaction-deberta-small) | 0.9517 | Small (44M params) | ~6.5ms on RTX 5070 | Latency |
-| [DeBERTa-v3-XSmall PII Redaction](https://huggingface.co/bengid/pii-redaction-deberta-xsmall) | 0.9424 | XSmall (22M params) | ~11.6ms on RTX 5070 [1] | Memory |
+| Model | Test Micro F1 | Params (non-embedding) | Inference Speed | Best For |
+|-------|---------------|------------------------|-----------------|----------|
+| [DeBERTa-v3-Base PII Redaction](https://huggingface.co/bengid/pii-redaction-deberta-base) | 0.9564 | Base (86M params) | ~11.7ms on RTX 5070 | Accuracy |
+| [DeBERTa-v3-Small PII Redaction](https://huggingface.co/bengid/pii-redaction-deberta-small) | 0.9497 | Small (44M params) | ~6.5ms on RTX 5070 | Latency |
+| [DeBERTa-v3-XSmall PII Redaction](https://huggingface.co/bengid/pii-redaction-deberta-xsmall) | 0.9422 | XSmall (22M params) | ~11.6ms on RTX 5070 [1] | Memory |
 
 [1] see [DeBERTa-v3-XSmall PII Redaction](https://huggingface.co/bengid/pii-redaction-deberta-xsmall/#latency-note) for latency explanation
 
