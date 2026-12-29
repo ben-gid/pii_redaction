@@ -46,12 +46,13 @@ MODELS = [
         "model_name": "DeBERTa-v3-Base PII Redaction",
         "base_model": "microsoft/deberta-v3-base",
         "size_label": "Base (86M params)",
-        "macro_f1": 0.9557,
+        "test_micro_f1": 0.9564,
+        "test_macro_f1": 0.9447,
         "inference_speed_label": "~11.7ms on RTX 5070",
         "best_for": "Accuracy",
         "recommendation": """
 **Recommended when** accuracy is the priority and compute is not a 
-constraint. Best overall performance (macro F1: 0.9557), particularly 
+constraint. Best overall performance (test micro F1: 0.9564), particularly 
 on rare entity types. Well-suited for offline batch processing, 
 compliance pipelines, or any server-side deployment where an extra 
 ~5ms of latency is acceptable.""",
@@ -62,7 +63,8 @@ compliance pipelines, or any server-side deployment where an extra
         "model_name": "DeBERTa-v3-Small PII Redaction",
         "base_model": "microsoft/deberta-v3-small",
         "size_label": "Small (44M params)",
-        "macro_f1": 0.9517,
+        "test_micro_f1": 0.9497,
+        "test_macro_f1": 0.9364,
         "inference_speed_label": "~6.5ms on RTX 5070",
         "best_for": "Latency",
         "recommendation": """
@@ -78,7 +80,8 @@ Best fit for real-time APIs or high-throughput services.""",
         "model_name": "DeBERTa-v3-XSmall PII Redaction",
         "base_model": "microsoft/deberta-v3-xsmall",
         "size_label": "XSmall (22M params)",
-        "macro_f1": 0.9424,
+        "test_micro_f1": 0.9422,
+        "test_macro_f1": 0.9268,
         "inference_speed_label": "~11.6ms on RTX 5070 [1]",
         "best_for": "Memory",
         "recommendation": """
@@ -165,7 +168,7 @@ def compile_model_card(model_cfg, model_dir: Path):
         f"Fine-tuned [{model_cfg['base_model']}](https://huggingface.co/{model_cfg['base_model']}) for "
         f"Named Entity Recognition targeting 27 PII entity types. "
         f"Trained on the English subset of [ai4privacy/pii-masking-300k](https://huggingface.co/datasets/ai4privacy/pii-masking-300k) "
-        f"with a class-weighted `CrossEntropyLoss`. Achieves **{f1:.4f} macro-F1** on the validation set."
+        f"with `CrossEntropyLoss`. Achieves **{model_cfg['test_micro_f1']:.4f} micro F1** on the held-out test split."
     )
 
     def get_precision(args) -> str:
@@ -198,7 +201,7 @@ def compile_model_card(model_cfg, model_dir: Path):
     for m in MODELS:
         row = (
             f"| [{m['model_name']}](https://huggingface.co/{m['repo_id']}) "
-            f"| {m['macro_f1']:.4f} "
+            f"| {m['test_micro_f1']:.4f} "
             f"| {m['size_label']} "
             f"| {m['inference_speed_label']} "
             f"| {m['best_for']} |"
@@ -257,7 +260,9 @@ The full dataset is multilingual; this model targets English text only.
 
 ## Training Procedure
 
-Two-phase Fine-tuning (frozen backbone → unfrozen) from [`{model_cfg['base_model']}`](https://huggingface.co/{model_cfg['base_model']}) using a weighted token-classification trainer and stage-specific learning rates.
+Two-phase Fine-tuning (frozen backbone → unfrozen) from [`{model_cfg['base_model']}`](https://huggingface.co/{model_cfg['base_model']}) using stage-specific learning rates.
+
+Class weighting was intended, but a label-key bug left every class weight equal, so these weights were trained with an unweighted loss. The training code has since been fixed.
 
 ### Hyperparameters
 | Parameter | Stage 1 (frozen backbone) | Stage 2 (full fine-tune) |
@@ -278,12 +283,14 @@ Evaluated on the English validation subset (3,973 examples) at the best checkpoi
 
 | Metric | Value |
 |--------|-------|
-| **F1 (macro)** | **{f1:.4f}** |
+| **F1 (micro)** | **{f1:.4f}** |
 | Precision | {pre:.4f} |
 | Recall | {rec:.4f} |
 | Token Accuracy | {acc:.4f} |
 
-### Per-Entity F1
+On the held-out test split (3,973 examples): **{model_cfg['test_micro_f1']:.4f} micro F1**, {model_cfg['test_macro_f1']:.4f} macro F1.
+
+### Per-Entity F1 (validation)
 
 {entity_table}
 
@@ -300,7 +307,7 @@ Evaluated on the English validation subset (3,973 examples) at the best checkpoi
     without surrounding cues like titles or formal structure, the model has 
     less signal to distinguish them from non-PII tokens — even the 
     best-supported name entities (LASTNAME1, GIVENNAME1) fall notably below 
-    the macro F1 of {f1:.4f}, suggesting names are a structurally harder 
+    the overall micro F1 of {f1:.4f}, suggesting names are a structurally harder 
     category regardless of support.
 - **Not a redaction tool by itself** — this model detects and labels PII spans; downstream redaction/masking logic must be implemented separately.
 - **Subword labeling convention** — following the HuggingFace token classification convention, only the first subword of each word was assigned its NER label during training; continuation subwords were assigned `-100` (ignored by the loss). The practical consequence is that the model predicts `O` with high confidence on continuation subwords, which can cause partial detection of multi-subword entities (e.g. `john@example.com` returned as only `john`) when using `aggregation_strategy="simple"`. Use `aggregation_strategy="first"` for inference, which is consistent with this training convention.
@@ -319,8 +326,8 @@ Evaluated on the English validation subset (3,973 examples) at the best checkpoi
 
 ## Model Comparison
 
-| Model | Macro F1 | Params (non-embedding) | Inference Speed | Best For |
-|-------|----------|------------------------|-----------------|----------|
+| Model | Test Micro F1 | Params (non-embedding) | Inference Speed | Best For |
+|-------|---------------|------------------------|-----------------|----------|
 {comparison_table}
 
 ## License
